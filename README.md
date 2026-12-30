@@ -6,7 +6,7 @@ A score from 1 to 100 that says how closely an inbound lead resembles the compan
 POST /score  →  {"score": 70, "rationale": "Upgrade (already pays €49/month); For: work email, decision-maker (Head of CRM); To check: large company with very few contacts; Country: GB (not scored).", "score_version": "v1-rules"}
 ```
 
-**Demo video** (under 3 minutes, in French): [docs/demo.mp4](docs/demo.mp4)
+**Demo video** (under 3 minutes, in French): [docs/demo.mp4](docs/demo.mp4). GitHub cannot play it in the page: click **View raw** to download it.
 
 ## Results on the 300 past leads
 
