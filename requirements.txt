@@ -1,0 +1,9 @@
+# Versions testées avec Python 3.10 et 3.13
+fastapi==0.162.5
+uvicorn==0.54.0
+pandas==2.3.3
+openpyxl==3.1.5
+requests==2.34.2
+python-dotenv==1.2.5
+# Uniquement pour les tests de l'API
+httpx2==2.14.0

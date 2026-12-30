@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shadow report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; color: #1b2b26; max-width: 1080px; margin: 40px auto; padding: 0 20px; }
+h1 { font-size: 30px; line-height: 1.2; margin-bottom: 8px; }
+h2 { font-size: 20px; margin-top: 40px; }
+p { max-width: 70ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid #d9e2de; }
+th { color: #0b7a55; }
+td:first-child { white-space: nowrap; }
+</style></head><body>
+<h1>46 rejected leads look like our customers</h1>
+<p>Shadow report on the 300 past leads. It compares the fit score, at a threshold of 60,
+with what the current routing rules decided.</p>
+
+<h2>Where the score and the rules disagree</h2>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Score 60 or more</th>
+      <th>Score under 60</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Opened as a deal by the current rules</td>
+      <td>113 deals, 56 won</td>
+      <td>23 deals, 2 won</td>
+    </tr>
+    <tr>
+      <td>Rejected by the current rules</td>
+      <td>46 leads to look at again</td>
+      <td>118 leads, both agree</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The disagreement goes both ways: the score finds leads worth a second look, and deals that
+took sales time with little chance of signing.</p>
+
+<h2>What the rejected leads could be worth</h2>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>If this share signs</th>
+      <th>New customers</th>
+      <th>Extra MRR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10%</td>
+      <td>5</td>
+      <td>€387 per month</td>
+    </tr>
+    <tr>
+      <td>25%</td>
+      <td>12</td>
+      <td>€967 per month</td>
+    </tr>
+    <tr>
+      <td>50%</td>
+      <td>23</td>
+      <td>€1,935 per month</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Deals with a similar score signed 50% of the time. Treat that
+as a ceiling: these leads were rejected, perhaps for a reason that is not in the data.
+5 leads with an unknown contact count are valued at zero.</p>
+
+<h2>Who to call first</h2>
+<p>The score says who resembles our customers. It does not say how much is at stake, and the number
+of contacts does. For each lead, the potential extra MRR is the
+median below minus what the company already pays. The list is sorted by it, then by score.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Contacts</th>
+      <th>Median MRR of past customers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>under 2,000</td>
+      <td>€52</td>
+    </tr>
+    <tr>
+      <td>2,000 to 10,000</td>
+      <td>€83</td>
+    </tr>
+    <tr>
+      <td>10,000 to 50,000</td>
+      <td>€166</td>
+    </tr>
+    <tr>
+      <td>over 50,000</td>
+      <td>€648</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2>Proposed test</h2>
+<p>Give the first 20 leads to one sales rep for two weeks, and agree on the rule before starting:
+for example, continue if at least 3 become real opportunities, stop otherwise. This tests the score
+on leads the current rules never let through, which the backtest cannot do.</p>
+
+<h2>The 46 leads</h2>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Lead</th>
+      <th>Company</th>
+      <th>Score</th>
+      <th>Potential extra MRR</th>
+      <th>Why the score likes it</th>
+      <th>Before calling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>L-10188</td>
+      <td>Nord Group</td>
+      <td>60</td>
+      <td>€648</td>
+      <td>For: decision-maker (Founder &amp; CEO), 201-1000 employees, 211,706 contacts; Against: free email address; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10036</td>
+      <td>Nord Labs</td>
+      <td>90</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Marketing Manager), 201-1000 employees, 25,194 contacts; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10152</td>
+      <td>Peak &amp; Co</td>
+      <td>90</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (E-commerce Manager), 201-1000 employees, 17,324 contacts; Country: NG (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10002</td>
+      <td>Cedar Market</td>
+      <td>75</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (CMO), 48,823 contacts; Country: FR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10112</td>
+      <td>Lumen Group</td>
+      <td>75</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Marketing Manager), 16,122 contacts; Not provided: company size; Country: DE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10139</td>
+      <td>Sol Shop</td>
+      <td>75</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Head of CRM), 33,105 contacts; Country: BE (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10030</td>
+      <td>Peak Group</td>
+      <td>70</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Marketing Manager), 13,960 contacts; Against: 1-10 employees; Country: ES (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10060</td>
+      <td>Cedar Care</td>
+      <td>70</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (E-commerce Manager), 39,586 contacts; Against: 11-50 employees; Country: IN (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10148</td>
+      <td>Maison Market</td>
+      <td>70</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO), 15,107 contacts; Against: 11-50 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10268</td>
+      <td>Blue &amp; Co</td>
+      <td>70</td>
+      <td>€166</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO), 15,018 contacts; Against: 11-50 employees; Country: IN (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10160</td>
+      <td>Peak Studio</td>
+      <td>75</td>
+      <td>€141</td>
+      <td>Upgrade (already pays €25/month); For: work email, decision-maker (Founder &amp; CEO), 28,960 contacts; Country: BR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10041</td>
+      <td>Sol &amp; Co</td>
+      <td>85</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Head of CRM), 51-200 employees; Country: DE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10151</td>
+      <td>Green Care</td>
+      <td>85</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Growth Lead), 51-200 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10164</td>
+      <td>Pixel Studio</td>
+      <td>85</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (E-commerce Manager), 201-1000 employees; Country: BE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10173</td>
+      <td>Orbit Market</td>
+      <td>85</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (CMO), 201-1000 employees; Country: ES (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10271</td>
+      <td>Atlas Store</td>
+      <td>85</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO), 51-200 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10010</td>
+      <td>Orbit Labs</td>
+      <td>70</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Growth Lead); Not provided: company size; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10012</td>
+      <td>Sol Studio</td>
+      <td>70</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (E-commerce Manager); Country: FR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10053</td>
+      <td>Terra Market</td>
+      <td>70</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Marketing Manager); Country: GB (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10145</td>
+      <td>Vita Labs</td>
+      <td>70</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (E-commerce Manager); Country: IN (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10069</td>
+      <td>Peak Store</td>
+      <td>65</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO); Against: 1-10 employees; Country: ES (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10087</td>
+      <td>Urban Group</td>
+      <td>65</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (CMO); Against: 11-50 employees; Country: DE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10246</td>
+      <td>Opal Digital</td>
+      <td>65</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (CMO); Against: 1-10 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10284</td>
+      <td>Lumen Care</td>
+      <td>65</td>
+      <td>€83</td>
+      <td>For: work email, decision-maker (Head of CRM); Against: 1-10 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10187</td>
+      <td>Orbit Works</td>
+      <td>85</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO), 201-1000 employees; Country: DE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10043</td>
+      <td>Atlas Care</td>
+      <td>70</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (Growth Lead); Country: ES (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10125</td>
+      <td>Green Works</td>
+      <td>70</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (CMO); Not provided: company size; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10236</td>
+      <td>Blue Studio</td>
+      <td>70</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (Growth Lead); Country: FR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10142</td>
+      <td>Maison Store</td>
+      <td>65</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (Growth Lead); Against: 1-10 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10154</td>
+      <td>Pixel Shop</td>
+      <td>65</td>
+      <td>€52</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO); Against: 1-10 employees; Country: GB (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10120</td>
+      <td>Urban Works</td>
+      <td>85</td>
+      <td>€44</td>
+      <td>Upgrade (already pays €39/month); For: work email, decision-maker (Head of CRM), 51-200 employees; Country: GB (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10004</td>
+      <td>Nova Labs</td>
+      <td>70</td>
+      <td>€44</td>
+      <td>Upgrade (already pays €9/month); For: work email, decision-maker (CMO); Not provided: company size; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10026</td>
+      <td>Maison Labs</td>
+      <td>65</td>
+      <td>€44</td>
+      <td>Upgrade (already pays €9/month); For: work email, decision-maker (Marketing Manager); Against: 11-50 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10147</td>
+      <td>Nord Studio</td>
+      <td>70</td>
+      <td>€34</td>
+      <td>Upgrade (already pays €19/month); For: work email, decision-maker (CMO); To check: large company with very few contacts; Country: GB (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10261</td>
+      <td>Zen Works</td>
+      <td>70</td>
+      <td>€14</td>
+      <td>Upgrade (already pays €69/month); For: work email, decision-maker (E-commerce Manager); Not provided: company size; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10044</td>
+      <td>Rivo &amp; Co</td>
+      <td>65</td>
+      <td>€14</td>
+      <td>Upgrade (already pays €39/month); For: work email, decision-maker (Founder &amp; CEO); Against: 11-50 employees; Country: IN (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10079</td>
+      <td>Terra Store</td>
+      <td>85</td>
+      <td>€0</td>
+      <td>Upgrade (already pays €299/month); For: work email, decision-maker (CMO), 201-1000 employees; Country: BE (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10099</td>
+      <td>Opal Digital</td>
+      <td>70</td>
+      <td>€0</td>
+      <td>Upgrade (already pays €299/month); For: work email, decision-maker (Head of CRM); Country: FR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10122</td>
+      <td>Orbit Store</td>
+      <td>70</td>
+      <td>€0</td>
+      <td>Upgrade (already pays €499/month); For: work email, decision-maker (CMO); Country: DE (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10176</td>
+      <td>Zen Store</td>
+      <td>65</td>
+      <td>€0</td>
+      <td>Upgrade (already pays €199/month); For: work email, decision-maker (Founder &amp; CEO); Against: 11-50 employees; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10195</td>
+      <td>Peak Care</td>
+      <td>65</td>
+      <td>€0</td>
+      <td>Upgrade (already pays €499/month); For: work email, decision-maker (Founder &amp; CEO); Against: 11-50 employees; Country: GB (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10113</td>
+      <td>Zen Works</td>
+      <td>85</td>
+      <td>unknown</td>
+      <td>For: work email, decision-maker (Growth Lead), 51-200 employees; Country: GB (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10039</td>
+      <td>Rivo Market</td>
+      <td>70</td>
+      <td>unknown</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO); Not provided: contact count; Country: FR (not scored).</td>
+      <td>Enterprise team?</td>
+    </tr>
+    <tr>
+      <td>L-10130</td>
+      <td>Atlas Labs</td>
+      <td>70</td>
+      <td>unknown</td>
+      <td>For: work email, decision-maker (E-commerce Manager); Not provided: company size, contact count; Country: BR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10180</td>
+      <td>Sol Works</td>
+      <td>65</td>
+      <td>unknown</td>
+      <td>For: work email, decision-maker (Marketing Manager); Against: 11-50 employees; Not provided: contact count; Country: FR (not scored).</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>L-10285</td>
+      <td>Terra Care</td>
+      <td>65</td>
+      <td>unknown</td>
+      <td>For: work email, decision-maker (Founder &amp; CEO); Against: 1-10 employees; Not provided: contact count; Country: ES (not scored).</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div>
+</body></html>

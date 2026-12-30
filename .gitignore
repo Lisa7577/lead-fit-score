@@ -1,0 +1,12 @@
+# Secrets : la clé API Brevo ne doit jamais partir dans le dépôt
+.env
+
+# Fichiers générés
+scores.db
+__pycache__/
+.venv/
+commandes_video.txt
+docs/Enregistrement*.mp4
+notes_perso.md
+NOTES.md
+explore.py
